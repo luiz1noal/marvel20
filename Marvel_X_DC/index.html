@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Marvel x DC</title>
+    <link rel="stylesheet" href="css/styles.css" />
+
+    <script src="js/script.js" defer></script>
+    <style>
+      #carrinhoContainer {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 350px;
+        height: 100vh;
+        background-color: #fff;
+        border-left: 2px solid #333;
+        box-shadow: -4px 0 10px rgba(0, 0, 0, 0.3);
+        padding: 20px;
+        overflow-y: auto;
+        z-index: 1000;
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+      }
+
+      #carrinhoContainer.aberto {
+        transform: translateX(0);
+      }
+
+      .item-carrinho {
+        display: flex;
+        justify-content: space-between;
+        padding: 5px 0;
+        border-bottom: 1px solid #ccc;
+      }
+
+      .total-carrinho {
+        margin-top: 15px;
+        font-size: 1.2em;
+        font-weight: bold;
+        text-align: right;
+      }
+
+      #botoesForaCarrinho {
+        position: fixed;
+        top: 50%;
+        right: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        z-index: 1001;
+      }
+
+      #botoesForaCarrinho button {
+        padding: 10px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div id="hcont">
+        <button onclick="loja.criaLogin()" id="clog">Crie seu login</button>
+        <button onclick="loja.abreTelaLogin()" id="log">Login</button>
+        <h1>
+          Loja dos Nerds <br />
+          Vingadores x Liga da Justiça
+        </h1>
+        <a onclick="loja.carrinho.toggle()" class="car" href="#"
+          >Compras
+          <img src="imagens/carrinho.png" alt="Carrinho de compras" />
+        </a>
+      </div>
+    </header>
+
+    <div id="carrinhoContainer" class="carrinho-lateral">
+      <h2>Seu Carrinho</h2>
+      <div id="itensCarrinho"></div>
+      <p id="totalCarrinho">Total: R$ 0,00</p>
+    </div>
+
+    <div id="botoesForaCarrinho">
+      
+
+      <button id="finalizarCompra">Finalizar Compra</button>
+      <button id="limparCarrinho">Limpar Carrinho</button>
+      <button id="fecharCarrinho">Fechar</button>
+    </div>
+
+    <script>
+      document.getElementById("fecharCarrinho").onclick = () => {
+        document.getElementById("carrinhoContainer").classList.remove("aberto");
+      };
+
+      document.getElementById("finalizarCompra").onclick = () => {
+        loja.carrinho.mostrarCesta();
+      };
+
+      document.getElementById("limparCarrinho").onclick = () => {
+        loja.carrinho.limpar();
+      };
+    </script>
+  </body>
+</html>
